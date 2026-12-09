@@ -6,6 +6,17 @@ import Footer from '../../components/Footer.astro';
 
 const cases = [
     {
+        href: '/casos-de-estudio/revenatium/',
+        badge: 'Hospitality Tech',
+        badgeClass: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800',
+        title: 'Revenatium: eCommerce e inteligencia comercial hotelera',
+        problema: 'Los hoteles dependen de intermediarios, fragmentan tarifas e inventario y les cuesta medir y competir en el canal directo.',
+        rol: 'Líder técnico / product engineer en la evolución de productos de comercio electrónico hotelero.',
+        stack: 'Dominio: Booking Engine · CRS · Channel Manager · Lealtad · Inteligencia comercial (sin stack interno)',
+        resultado: 'Caso de portafolio con ecosistema documentado, demos sintéticas de paridad y contribución personal publicada (−40% en carga masiva de tarifas).',
+        tags: ['Hospitality', 'Booking Engine', 'Rate Intelligence'],
+    },
+    {
         href: '/casos-de-estudio/mailmind/',
         badge: 'Producto indie',
         badgeClass: 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-900/40 dark:text-rose-300 dark:border-rose-800',
@@ -52,7 +63,7 @@ const cases = [
     {
         href: '/casos-de-estudio/programa-de-lealtad/',
         badge: 'Microservicios',
-        badgeClass: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/40 dark:text-blue-300 dark:border-blue-800',
+        badgeClass: 'bg-sky-100 text-sky-800 border-sky-200 dark:bg-sky-900/40 dark:text-sky-300 dark:border-sky-800',
         title: 'Migración del Programa de Lealtad a microservicios',
         problema: 'Monolito de lealtad difícil de evolucionar, con riesgo de downtime al crecer la base de usuarios.',
         rol: 'Liderazgo técnico de la migración (patrón Strangler Fig).',
@@ -60,13 +71,57 @@ const cases = [
         resultado: '70K+ usuarios, 0 min de downtime y 5x velocidad de deploys (claims del sitio).',
         tags: ['Spring Boot', 'Kotlin', 'AWS ECS'],
     },
+    {
+        href: '/casos-de-estudio/springboot-kotlin/',
+        badge: 'Educación',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-300 dark:border-emerald-800',
+        title: 'Spring Boot + Kotlin: curso gamificado con TDD',
+        problema: 'Cursos de Spring suelen enseñar CRUD aislados sin arquitectura navegable, calidad ni dominio real.',
+        rol: 'Creador y mantenedor del curso/repo público.',
+        stack: 'Kotlin · Spring Boot · PostgreSQL · Testcontainers · Docker',
+        resultado: 'Material abierto con MVC por features, quality gates y narrativa Pokémon aplicada a hotelería/ecommerce.',
+        tags: ['Spring Boot', 'Kotlin', 'TDD'],
+    },
+    {
+        href: '/casos-de-estudio/compraenlineaya/',
+        badge: 'Producto indie',
+        badgeClass: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-800',
+        title: 'CompraEnLineaYa: POS + tienda + inventario unificados',
+        problema: 'Comercios operan POS e inventario online por separado: doble captura y riesgo de sobreventa.',
+        rol: 'Fundador / product engineer.',
+        stack: 'Django · PostgreSQL · JavaScript',
+        resultado: 'Propuesta pública en desarrollo (v1): POS móvil, e-commerce, reportes y roles; demo duplex disponible.',
+        tags: ['Django', 'POS', 'eCommerce'],
+    },
+    {
+        href: '/casos-de-estudio/pokedev/',
+        badge: 'Experimento',
+        badgeClass: 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:border-purple-800',
+        title: 'Pokedev: flashcards Anki para Spring Boot y Kotlin',
+        problema: 'Leer un curso no garantiza retención; falta práctica diaria con feedback.',
+        rol: 'Creador del experimento de aprendizaje.',
+        stack: 'TailwindCSS · JavaScript',
+        resultado: 'Retos diarios, modo repaso, medallas y puente a la bitácora de springboot-course.',
+        tags: ['Flashcards', 'Spring Boot', 'Gamificación'],
+    },
+    {
+        href: '/casos-de-estudio/blog/',
+        badge: 'Contenido',
+        badgeClass: 'bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/40 dark:text-yellow-300 dark:border-yellow-800',
+        title: 'Blog técnico: Java, Spring Boot y arquitectura',
+        problema: 'Un portafolio sin voz editorial se reduce a lista de tecnologías.',
+        rol: 'Autor y productor de contenido en arthurolg.com.',
+        stack: 'Astro · Markdown · GitHub',
+        resultado: 'Canal público en español con puente al curso gamificado y a los casos de estudio.',
+        tags: ['Astro', 'Markdown', 'Contenido'],
+    },
 ];
 ---
 <BaseLayout
     title="Casos de estudio | Arturo L. Gómez"
-    description="Casos de Arturo L. Gómez: MailMind, CodeConductor, BootZen, ATS StarTalent y migración a microservicios — reto, rol, stack e impacto."
+    description="Casos de Arturo L. Gómez: Revenatium, MailMind, CodeConductor, BootZen, ATS, Lealtad, Spring Boot, CompraEnLineaYa, Pokedev y Blog — reto, rol, stack e impacto."
     canonical="https://lgzarturo.com/casos-de-estudio/"
-    keywords="casos de estudio, Arturo L. Gómez, MailMind, CodeConductor, BootZen, ATS StarTalent, Programa de Lealtad, arquitectura de software"
+    keywords="casos de estudio, Arturo L. Gómez, Revenatium, MailMind, CodeConductor, BootZen, ATS StarTalent, Programa de Lealtad, Spring Boot, CompraEnLineaYa, Pokedev"
     ogType="website"
 >
     <script slot="head" type="application/ld+json">
@@ -83,7 +138,7 @@ const cases = [
             {
                 "@type": "CollectionPage",
                 "name": "Casos de estudio de Arturo L. Gómez",
-                "description": "Productos indie y proyectos empresariales documentados por Arturo L. Gómez: MailMind, CodeConductor, BootZen, ATS StarTalent y Programa de Lealtad.",
+                "description": "Productos indie y proyectos empresariales documentados por Arturo L. Gómez: Revenatium, MailMind, CodeConductor, BootZen, ATS, Lealtad, Spring Boot, CompraEnLineaYa, Pokedev y Blog.",
                 "url": "https://lgzarturo.com/casos-de-estudio/",
                 "inLanguage": "es",
                 "author": { "@id": "https://lgzarturo.com/#person" }
@@ -105,8 +160,9 @@ const cases = [
                 Casos de estudio
             </h1>
             <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
-                Productos que construyo y mantengo, y proyectos empresariales donde lideré el rediseño técnico.
-                Cada tarjeta resume el problema, mi rol, el stack y el resultado —sin métricas inventadas.
+                Productos que construyo y mantengo, y proyectos empresariales donde aporté ingeniería de producto.
+                Cada tarjeta resume el problema, mi rol, el stack o dominio y el resultado —sin métricas inventadas.
+                Los casos nuevos incluyen un catálogo de casos de uso trazable a fuentes publicadas.
             </p>
         </div>
 

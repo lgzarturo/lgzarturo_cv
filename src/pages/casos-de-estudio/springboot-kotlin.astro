@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import UseCaseCatalog from '../../components/UseCaseCatalog.astro';
+import { springbootKotlinUseCases } from '../../data/use-cases';
+---
+<BaseLayout
+    title="Spring Boot + Kotlin: curso gamificado | Arturo L. Gómez"
+    description="Caso de estudio del curso Spring Boot + Kotlin: arquitectura MVC por features, TDD, dominio hotelero/ecommerce y calidad con quality gates — showcases de criterio técnico."
+    canonical="https://lgzarturo.com/casos-de-estudio/springboot-kotlin/"
+    keywords="Spring Boot, Kotlin, TDD, arquitectura MVC, curso gamificado, Arturo L. Gómez"
+    ogType="article"
+>
+    <script slot="head" type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lgzarturo.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Casos de estudio", "item": "https://lgzarturo.com/casos-de-estudio/" },
+                    { "@type": "ListItem", "position": 3, "name": "Spring Boot + Kotlin", "item": "https://lgzarturo.com/casos-de-estudio/springboot-kotlin/" }
+                ]
+            },
+            {
+                "@type": "TechArticle",
+                "headline": "Spring Boot + Kotlin: de ceremonia hexagonal a MVC por features con TDD",
+                "description": "Cómo Arturo L. Gómez documenta criterio técnico en un curso gamificado de Spring Boot y Kotlin con dominio hotelero y ecommerce.",
+                "datePublished": "2026-12-09",
+                "dateModified": "2026-12-09",
+                "inLanguage": "es",
+                "author": { "@id": "https://lgzarturo.com/#person" },
+                "publisher": { "@id": "https://lgzarturo.com/#person" },
+                "mainEntityOfPage": "https://lgzarturo.com/casos-de-estudio/springboot-kotlin/",
+                "about": ["Spring Boot", "Kotlin", "TDD", "MVC", "Arquitectura"],
+                "keywords": "Spring Boot, Kotlin, TDD, arquitectura MVC, curso gamificado"
+            }
+        ]
+    }
+    </script>
+    <Header title="Arturo L. Gómez" />
+    <main id="main" class="max-w-4xl mx-auto px-6 py-24">
+        <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2" aria-label="Miga de pan">
+            <a href="/" class="inline-block py-1 hover:text-blue-600 transition-colors">Inicio</a>
+            <span>/</span>
+            <a href="/casos-de-estudio/" class="inline-block py-1 hover:text-blue-600 transition-colors">Casos de estudio</a>
+            <span>/</span>
+            <span class="text-gray-800 font-medium dark:text-gray-100">Spring Boot + Kotlin</span>
+        </nav>
+
+        <div class="mb-12">
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium dark:bg-green-900/40 dark:text-green-300">Educación / Open</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium dark:bg-blue-900/40 dark:text-blue-300">Spring Boot · Kotlin</span>
+                <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-medium dark:bg-purple-900/40 dark:text-purple-300">TDD · MVC por features</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
+                Spring Boot + Kotlin: criterio técnico con narrativa gamificada
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                Un curso-repo que enseña backend mantenible con retos de hotelería y ecommerce: menos ceremonia, más features que gritan el negocio.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mb-16 p-8 bg-gradient-to-br from-green-700 to-blue-800 rounded-2xl text-white text-center">
+            <div>
+                <span class="block text-3xl font-extrabold">API REST</span>
+                <span class="text-green-100 text-sm mt-1 block">Dominio hotel / amenities</span>
+            </div>
+            <div>
+                <span class="block text-3xl font-extrabold">TDD</span>
+                <span class="text-green-100 text-sm mt-1 block">MockK · Testcontainers</span>
+            </div>
+            <div>
+                <span class="block text-3xl font-extrabold">CC-BY</span>
+                <span class="text-green-100 text-sm mt-1 block">Repo público</span>
+            </div>
+        </div>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-red-900/40">
+                    <span class="text-red-700 font-bold text-sm dark:text-red-400">01</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">El reto</h2>
+            </div>
+            <div class="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p>
+                    Muchos cursos de Spring muestran CRUD aislados. En producción importan validación, seguridad, migraciones,
+                    observabilidad y una estructura que un desarrollador nuevo pueda navegar sin rituales.
+                </p>
+                <p>
+                    El material partió de una arquitectura hexagonal con demasiada anidación; el repo documenta la migración a
+                    <strong> MVC organizado por features</strong> (Screaming Architecture): un paquete = una feature, máximo dos niveles.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-blue-900/40">
+                    <span class="text-blue-800 font-bold text-sm dark:text-blue-300">02</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">La solución</h2>
+            </div>
+            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                {[
+                    'API REST real con Kotlin, Spring Boot, JPA y Flyway.',
+                    'Ruta gamificada (gimnasios) que cubre persistencia, seguridad JWT, testing y producción.',
+                    'Quality gate: KtLint, Detekt, tests y umbral de cobertura.',
+                    'Docker Compose, Actuator, OpenAPI/Swagger y Sentry como parte del camino a producción.',
+                ].map((item) => (
+                    <li class="flex gap-3">
+                        <span class="text-blue-600 font-bold dark:text-blue-400">→</span>
+                        <span>{item}</span>
+                    </li>
+                ))}
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="/springboot-course/" class="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">Ver página del curso →</a>
+                <a href="https://github.com/lgzarturo/springboot-course" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">Repo en GitHub →</a>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-green-900/40">
+                    <span class="text-green-800 font-bold text-sm dark:text-green-400">03</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Impacto / rol</h2>
+            </div>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                Rol: creador y mantenedor del material. El caso demuestra cómo enseño el mismo criterio que aplico en hospitality tech:
+                dominio primero, tests que sostienen cambios, y arquitectura que no asusta al onboarding.
+            </p>
+            <div class="bg-gray-50 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 dark:bg-gray-900">
+                <h3 class="font-bold text-gray-900 dark:text-white mb-2">Lección clave</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    La arquitectura útil es la que un junior puede explicar en cinco minutos. Si la estructura grita “ports y adapters”
+                    más que “hotels y rooms”, probablemente sobra ceremonia.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Stack</h2>
+            <div class="flex flex-wrap gap-3">
+                {['Kotlin', 'Spring Boot', 'PostgreSQL', 'Flyway', 'MockK', 'Testcontainers', 'Docker', 'OpenAPI'].map((t) => (
+                    <span class="px-4 py-2 bg-gray-100 text-gray-800 rounded-full text-sm font-medium dark:bg-gray-800 dark:text-gray-200">{t}</span>
+                ))}
+            </div>
+        </section>
+
+        <UseCaseCatalog catalog={springbootKotlinUseCases} sectionNumber="04" />
+
+        <section class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-4">Relacionados</h2>
+            <div class="grid gap-4">
+                <a href="/casos-de-estudio/pokedev/" class="group block bg-gray-50 hover:bg-gray-100 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 transition-colors dark:bg-gray-900 dark:hover:bg-gray-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">Pokedev</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Flashcards Anki para practicar Spring Boot y Kotlin.</p>
+                        </div>
+                        <span class="text-blue-600 text-2xl dark:text-blue-400">→</span>
+                    </div>
+                </a>
+                <a href="/casos-de-estudio/revenatium/" class="group block bg-gray-50 hover:bg-gray-100 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 transition-colors dark:bg-gray-900 dark:hover:bg-gray-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">Revenatium</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">El dominio hotelero que inspira los retos del curso.</p>
+                        </div>
+                        <span class="text-blue-600 text-2xl dark:text-blue-400">→</span>
+                    </div>
+                </a>
+            </div>
+            <div class="mt-6">
+                <a href="/casos-de-estudio/" class="text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400">← Hub de casos</a>
+            </div>
+        </section>
+    </main>
+    <Footer showQuote />
+</BaseLayout>

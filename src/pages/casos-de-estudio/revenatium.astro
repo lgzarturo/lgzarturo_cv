@@ -1,0 +1,445 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import UseCaseCatalog from '../../components/UseCaseCatalog.astro';
+import { revenatiumUseCases } from '../../data/use-cases';
+---
+<BaseLayout
+    title="Revenatium: eCommerce e inteligencia hotelera | Arturo L. Gómez"
+    description="Caso de portafolio: ecosistema de comercio electrónico, distribución e inteligencia comercial hotelera. Motor de reservas, paridad conceptual y aporte de ingeniería de producto —sin IP interna."
+    canonical="https://lgzarturo.com/casos-de-estudio/revenatium/"
+    keywords="Revenatium, hotel ecommerce, booking engine, channel manager, inteligencia tarifaria, hospitality tech, Arturo L. Gómez"
+    ogType="article"
+>
+    <script slot="head" type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lgzarturo.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Casos de estudio", "item": "https://lgzarturo.com/casos-de-estudio/" },
+                    { "@type": "ListItem", "position": 3, "name": "Revenatium", "item": "https://lgzarturo.com/casos-de-estudio/revenatium/" }
+                ]
+            },
+            {
+                "@type": "TechArticle",
+                "headline": "Revenatium — Hotel eCommerce & Commercial Intelligence",
+                "description": "Caso de portafolio sobre comercio electrónico hotelero, distribución e inteligencia comercial. Narrativa de dominio y aporte profesional, sin arquitectura interna ni métricas corporativas no autorizadas.",
+                "datePublished": "2026-12-09",
+                "dateModified": "2026-12-09",
+                "inLanguage": "es",
+                "author": { "@id": "https://lgzarturo.com/#person" },
+                "publisher": { "@id": "https://lgzarturo.com/#person" },
+                "mainEntityOfPage": "https://lgzarturo.com/casos-de-estudio/revenatium/",
+                "about": ["Revenatium", "Hospitality Tech", "Booking Engine", "eCommerce hotelero", "Inteligencia comercial"],
+                "keywords": "Revenatium, hotel ecommerce, booking engine, channel manager, inteligencia tarifaria, hospitality tech"
+            }
+        ]
+    }
+    </script>
+    <Header title="Arturo L. Gómez" />
+    <main id="main" class="max-w-4xl mx-auto px-6 py-24">
+
+        <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2" aria-label="Miga de pan">
+            <a href="/" class="inline-block py-1 hover:text-blue-600 transition-colors">Inicio</a>
+            <span>/</span>
+            <a href="/casos-de-estudio/" class="inline-block py-1 hover:text-blue-600 transition-colors">Casos de estudio</a>
+            <span>/</span>
+            <span class="text-gray-800 font-medium dark:text-gray-100">Revenatium</span>
+        </nav>
+
+        <div class="mb-12">
+            <p class="text-xs font-semibold tracking-wide uppercase text-gray-500 dark:text-gray-400 mb-3">Portfolio / Case studies</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium dark:bg-blue-900/40 dark:text-blue-300">Revenatium</span>
+                <span class="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm font-medium dark:bg-teal-900/40 dark:text-teal-300">Hospitality Tech</span>
+                <span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium dark:bg-gray-800 dark:text-gray-200">Engineering · Product · Business</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
+                Revenatium.<br />
+                <span class="text-blue-700 dark:text-blue-400">Hotel eCommerce &amp; Commercial Intelligence</span>
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                Ingeniería de producto aplicada a la comercialización, distribución e inteligencia de negocio de la industria hotelera.
+                Página de portafolio personal — no es el sitio corporativo de Revenatium.
+            </p>
+        </div>
+
+        <!-- Resumen ejecutivo -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-blue-900/40">
+                    <span class="text-blue-800 font-bold text-sm dark:text-blue-300">01</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Resumen ejecutivo</h2>
+            </div>
+            <div class="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p>
+                    Revenatium desarrolla soluciones de comercio electrónico especializadas en hotelería:
+                    fortalecer el canal directo, centralizar la operación comercial y competir dentro del ecosistema de distribución turística.
+                </p>
+                <p>
+                    La propuesta pública integra comercialización de hospedaje, administración de reservaciones, distribución de tarifas,
+                    fidelización e información comercial para decidir. El motor de reservas es un componente central: conecta la intención
+                    de compra del viajero con disponibilidad, condiciones comerciales y capacidad operativa del hotel.
+                </p>
+                <p>
+                    <a href="https://www.revenatium.com/" target="_blank" rel="noopener" class="text-blue-600 hover:underline dark:text-blue-400">Sitio oficial →</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- El reto -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-red-900/40">
+                    <span class="text-red-700 font-bold text-sm dark:text-red-400">02</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">El reto de la industria</h2>
+            </div>
+            <div class="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p>Comercializar hospedaje en digital no se reduce a “reservar una habitación en línea”. Los hoteles operan en muchos canales, inventarios variables y tarifas dinámicas, frente a OTAs con fuerte adquisición.</p>
+                <ul class="space-y-3 ml-1">
+                    {[
+                        'Dependencia comercial de intermediarios y costos de distribución indirecta.',
+                        'Disparidades de precios entre canales y fragmentación de información comercial.',
+                        'Abandono en el proceso de reservación.',
+                        'Complejidad al administrar tarifas, promociones y restricciones.',
+                        'Dificultad para medir el canal directo y construir recurrencia con huéspedes.',
+                    ].map((item) => (
+                        <li class="flex gap-3">
+                            <span class="text-red-500 font-bold mt-0.5 flex-shrink-0 dark:text-red-400">→</span>
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mt-4 dark:bg-amber-950/40 dark:border-amber-800">
+                    <p class="text-amber-800 font-medium text-sm dark:text-amber-300">
+                        Resolverlo exige conectar la experiencia digital del consumidor con las necesidades operativas y comerciales del hotel.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosistema -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-indigo-900/40">
+                    <span class="text-indigo-800 font-bold text-sm dark:text-indigo-300">03</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Ecosistema de productos</h2>
+            </div>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                Mapa conceptual de dominios de negocio (no arquitectura interna). Productos con presencia pública y áreas de dominio relacionadas.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4">
+                {[
+                    { title: 'Motor de reservas', desc: 'Canal transaccional: disponibilidad, planes, pagos, confirmación.' },
+                    { title: 'CRS / Channel Manager', desc: 'Distribución, inventario, centralización de reservaciones.' },
+                    { title: 'Hotel Website', desc: 'Adquisición y conversión digital en el sitio del hotel.' },
+                    { title: 'Hotel + vuelo', desc: 'Diversificación comercial del canal directo.' },
+                    { title: 'Programas de lealtad', desc: 'Retención y recurrencia.', href: '/casos-de-estudio/programa-de-lealtad/' },
+                    { title: 'Recuperación de reservas', desc: 'Optimización de conversión ante abandono.' },
+                    { title: 'Inteligencia tarifaria', desc: 'Análisis conceptual de paridad y competitividad (demos sintéticas).' },
+                    { title: 'Inteligencia de negocio', desc: 'Embudo, canales, lead time y decisión comercial.' },
+                ].map((card) => (
+                    <div class="border border-gray-200 dark:border-gray-800 rounded-2xl p-5 bg-gray-50 dark:bg-gray-900">
+                        <h3 class="font-bold text-gray-900 dark:text-white mb-1">
+                            {card.href ? (
+                                <a href={card.href} class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{card.title} →</a>
+                            ) : card.title}
+                        </h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{card.desc}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- Booking experience -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-cyan-900/40">
+                    <span class="text-cyan-800 font-bold text-sm dark:text-cyan-300">04</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Experiencia de reservación</h2>
+            </div>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                El desafío de producto: una compra sencilla para el huésped aunque las reglas comerciales sean complejas.
+            </p>
+            <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-slate-900 text-slate-100 p-6 overflow-x-auto" role="img" aria-label="Flujo conceptual de reservación">
+                <p class="text-xs uppercase tracking-wide text-slate-400 mb-4">Flujo conceptual · no es UI interna</p>
+                <ol class="flex flex-col md:flex-row md:items-center gap-3 md:gap-2 text-sm list-none p-0 m-0">
+                    {['Disponibilidad', 'Habitación / plan', 'Promos y reglas', 'Pago', 'Confirmación'].map((step, i) => (
+                        <li class="flex items-center gap-2 flex-1">
+                            <div class="px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-center w-full">{step}</div>
+                            {i < 4 && <span class="hidden md:inline text-slate-500 flex-shrink-0" aria-hidden="true">→</span>}
+                        </li>
+                    ))}
+                </ol>
+                <p class="text-xs text-slate-400 mt-4">También: recuperación de abandono, fidelización y paquetes hotel+vuelo.</p>
+            </div>
+        </section>
+
+        <!-- Rate intelligence demo -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-emerald-900/40">
+                    <span class="text-emerald-800 font-bold text-sm dark:text-emerald-300">05</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Paridad e inteligencia tarifaria</h2>
+            </div>
+            <div class="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                <p>
+                    La paridad no es solo “el precio más bajo”: compara estancia, huéspedes, moneda, impuestos, habitación,
+                    plan de alimentos, cancelación y beneficios. Aquí se presenta como <strong>análisis de dominio</strong>,
+                    no como funcionalidad comercial autorizada de Revenatium.
+                </p>
+                <p class="text-sm text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl p-3">
+                    DEMOSTRACIÓN CONCEPTUAL · DATOS SINTÉTICOS — no representa datos, interfaces ni resultados reales de Revenatium.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 mb-6">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Rate Intelligence</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Hotel demostrativo · 3 noches · MXN</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-center mb-8">
+                    <div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Canal directo</div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white">$7,500</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Mejor tarifa externa</div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white">$7,200</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Brecha</div>
+                        <div class="text-2xl md:text-3xl font-extrabold text-rose-600 dark:text-rose-400">+4.17%</div>
+                    </div>
+                </div>
+                <div class="space-y-2 mb-8">
+                    {[
+                        { name: 'Canal directo', price: '$7,500', tag: 'Referencia', tagClass: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200' },
+                        { name: 'Canal A', price: '$7,200', tag: 'Desventaja', tagClass: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300' },
+                        { name: 'Canal B', price: '$7,500', tag: 'Paridad', tagClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' },
+                        { name: 'Canal C', price: '$7,950', tag: 'Ventaja', tagClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
+                        { name: 'Canal D', price: '$8,200', tag: 'Ventaja', tagClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
+                    ].map((row) => (
+                        <div class="flex items-center justify-between gap-3 py-2 border-b border-gray-100 dark:border-gray-800 last:border-0">
+                            <span class="text-sm font-medium text-gray-800 dark:text-gray-200">{row.name}</span>
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-sm text-gray-700 dark:text-gray-300">{row.price}</span>
+                                <span class={`text-xs font-semibold px-2 py-0.5 rounded-full ${row.tagClass}`}>{row.tag}</span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-3">Distribución ilustrativa de competitividad</h4>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-4 border border-emerald-200 dark:border-emerald-800">
+                        <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">50%</div>
+                        <div class="text-xs text-emerald-800 dark:text-emerald-400 mt-1">Win</div>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 dark:bg-amber-950/40 p-4 border border-amber-200 dark:border-amber-800">
+                        <div class="text-2xl font-extrabold text-amber-700 dark:text-amber-300">25%</div>
+                        <div class="text-xs text-amber-800 dark:text-amber-400 mt-1">Meet</div>
+                    </div>
+                    <div class="rounded-xl bg-rose-50 dark:bg-rose-950/40 p-4 border border-rose-200 dark:border-rose-800">
+                        <div class="text-2xl font-extrabold text-rose-700 dark:text-rose-300">25%</div>
+                        <div class="text-xs text-rose-800 dark:text-rose-400 mt-1">Lose</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+                {[
+                    'Observación del mercado',
+                    'Estructuración de información',
+                    'Homologación',
+                    'Evaluación de competitividad',
+                    'Inteligencia comercial',
+                    'Decisiones de negocio',
+                ].map((step, i) => (
+                    <div class="rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3 bg-gray-50 dark:bg-gray-900">
+                        <span class="text-xs font-mono text-gray-400">{String(i + 1).padStart(2, '0')}</span>
+                        <div class="font-medium text-gray-900 dark:text-white mt-1">{step}</div>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- BI -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-violet-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-violet-900/40">
+                    <span class="text-violet-800 font-bold text-sm dark:text-violet-300">06</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Inteligencia de negocio</h2>
+            </div>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                Dimensiones relevantes del eCommerce hotelero. Los nombres son de dominio; los valores de ejemplo abajo son sintéticos.
+            </p>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold">Indicador (ilustrativo)</th>
+                            <th class="px-4 py-3 font-semibold">Dimensión</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
+                        {[
+                            ['Booking Conversion Rate', 'Conversión de visitantes'],
+                            ['Direct Booking Share', 'Participación del canal directo'],
+                            ['Rate Parity Index / Win-Meet-Lose', 'Competitividad tarifaria'],
+                            ['Average Booking Value', 'Valor promedio de reservación'],
+                            ['Booking Abandonment Rate', 'Abandono del proceso'],
+                            ['Booking Lead Time / Length of Stay', 'Anticipación y duración'],
+                            ['Repeat Guest Rate', 'Recurrencia'],
+                            ['Revenue by Channel', 'Producción por canal'],
+                        ].map(([ind, dim]) => (
+                            <tr class="bg-white dark:bg-gray-900">
+                                <td class="px-4 py-2.5 font-medium text-gray-900 dark:text-white">{ind}</td>
+                                <td class="px-4 py-2.5">{dim}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-3">No son métricas operativas de Revenatium ni resultados atribuidos al autor.</p>
+        </section>
+
+        <!-- Contribución profesional -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-blue-900/40">
+                    <span class="text-blue-800 font-bold text-sm dark:text-blue-300">07</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Mi contribución profesional</h2>
+            </div>
+            <div class="space-y-4 text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p>
+                    Como ingeniero de software y líder técnico, mi trabajo se sitúa entre ingeniería, arquitectura, datos y negocio:
+                    transformar problemas operativos y comerciales en software sostenible usado en producción hotelera.
+                </p>
+                <ul class="grid sm:grid-cols-2 gap-3">
+                    {[
+                        'Evolución funcional de productos empresariales',
+                        'Sistemas transaccionales e integración comercial',
+                        'Modelado de reglas de negocio y automatización',
+                        'Análisis y tratamiento de información',
+                        'Optimización de la experiencia de compra',
+                        'Confiabilidad, seguridad y mantenibilidad en producción',
+                    ].map((item) => (
+                        <li class="flex gap-2 text-sm">
+                            <span class="text-blue-600 dark:text-blue-400 font-bold">·</span>
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 dark:bg-blue-950/40 dark:border-blue-800">
+                    <p class="text-sm text-blue-900 dark:text-blue-200">
+                        Contribución personal ya publicada en el CV: motor de <strong>carga masiva de tarifas por layout</strong> con
+                        <strong> −40% en tiempos operativos</strong>. Ese claim es del portafolio personal; no es una métrica corporativa de producto.
+                    </p>
+                </div>
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Los productos se construyen en equipo. Este caso no atribuye desarrollo exclusivo de toda la plataforma.
+                </p>
+            </div>
+        </section>
+
+        <!-- Valor empresarial -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-green-900/40">
+                    <span class="text-green-800 font-bold text-sm dark:text-green-400">08</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Valor empresarial</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+                {[
+                    { t: 'Autonomía comercial', d: 'Fortalecer el canal directo del hotel.' },
+                    { t: 'Competitividad', d: 'Comprender condiciones comerciales del mercado.' },
+                    { t: 'Eficiencia operativa', d: 'Menos fragmentación de procesos e información.' },
+                    { t: 'Fidelización', d: 'Relaciones de largo plazo con huéspedes.' },
+                    { t: 'Inteligencia comercial', d: 'Información para decidir con fundamento.' },
+                ].map((v) => (
+                    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 p-5 bg-gray-50 dark:bg-gray-900">
+                        <h3 class="font-bold text-gray-900 dark:text-white mb-1">{v.t}</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">{v.d}</p>
+                    </div>
+                ))}
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">Objetivos estratégicos del dominio — no afirmaciones de resultados cuantificados.</p>
+        </section>
+
+        <UseCaseCatalog catalog={revenatiumUseCases} sectionNumber="09" />
+
+        <!-- Confidencialidad -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-gray-200 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-gray-700">
+                    <span class="text-gray-700 font-bold text-sm dark:text-gray-200">10</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Nota de confidencialidad</h2>
+            </div>
+            <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-6 text-sm text-gray-700 dark:text-gray-300 leading-relaxed space-y-3">
+                <p>
+                    Descripción conceptual de productos y problemas de la industria hotelera. No es documentación técnica oficial de Revenatium.
+                    No incluye métricas operativas, clientes, arquitectura, stack interno, endpoints, scrapers propietarios ni roadmaps privados.
+                </p>
+                <p>
+                    Fuentes públicas:
+                    <a class="text-blue-600 dark:text-blue-400 hover:underline" href="https://www.revenatium.com/" target="_blank" rel="noopener">revenatium.com</a>,
+                    <a class="text-blue-600 dark:text-blue-400 hover:underline" href="https://www.revenatium.com/productos/booking-engine" target="_blank" rel="noopener">Booking Engine</a>,
+                    <a class="text-blue-600 dark:text-blue-400 hover:underline" href="https://www.revenatium.com/productos/channel-manager/" target="_blank" rel="noopener">Channel Manager</a>,
+                    <a class="text-blue-600 dark:text-blue-400 hover:underline" href="https://www.revenatium.com/productos/crs/" target="_blank" rel="noopener">CRS</a>,
+                    <a class="text-blue-600 dark:text-blue-400 hover:underline" href="https://www.linkedin.com/company/revenatium" target="_blank" rel="noopener">LinkedIn</a>.
+                </p>
+            </div>
+        </section>
+
+        <div class="bg-gradient-to-r from-blue-700 to-slate-800 rounded-2xl p-8 text-center text-white">
+            <h3 class="text-2xl font-bold mb-2">¿Conversamos sobre hospitality tech?</h3>
+            <p class="text-blue-100 mb-6">Ingeniería de producto en comercio electrónico hotelero, distribución e inteligencia comercial.</p>
+            <a href="/#contact" class="inline-block bg-white text-blue-800 font-semibold px-8 py-3 rounded-xl hover:bg-blue-50 transition-colors">
+                Contactar
+            </a>
+        </div>
+
+        <section class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-4">Otros casos de estudio</h2>
+            <div class="grid gap-4">
+                <a href="/casos-de-estudio/programa-de-lealtad/" class="group block bg-gray-50 hover:bg-gray-100 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 transition-colors dark:bg-gray-900 dark:hover:bg-gray-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">Programa de Lealtad</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Migración a microservicios dentro del mismo ecosistema.</p>
+                        </div>
+                        <span class="text-blue-600 text-2xl flex-shrink-0 dark:text-blue-400">→</span>
+                    </div>
+                </a>
+                <a href="/casos-de-estudio/ats-startalent/" class="group block bg-gray-50 hover:bg-gray-100 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 transition-colors dark:bg-gray-900 dark:hover:bg-gray-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">ATS StarTalent</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Rediseño a SaaS multi-tenant.</p>
+                        </div>
+                        <span class="text-blue-600 text-2xl flex-shrink-0 dark:text-blue-400">→</span>
+                    </div>
+                </a>
+            </div>
+            <div class="mt-6">
+                <a href="/casos-de-estudio/" class="inline-block py-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 transition-colors text-sm">← Hub de casos</a>
+            </div>
+        </section>
+    </main>
+    <Footer showQuote />
+</BaseLayout>

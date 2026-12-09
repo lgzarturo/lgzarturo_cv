@@ -1,0 +1,62 @@
+---
+import type { UseCaseCatalog } from '../data/use-cases/types';
+
+interface Props {
+  catalog: UseCaseCatalog;
+  sectionNumber?: string;
+}
+
+const { catalog, sectionNumber = '0' } = Astro.props;
+---
+
+<section class="mb-16" aria-labelledby={`use-cases-${catalog.slug}`}>
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-slate-800">
+      <span class="text-slate-700 font-bold text-sm dark:text-slate-300">{sectionNumber}</span>
+    </div>
+    <h2 id={`use-cases-${catalog.slug}`} class="text-2xl font-bold text-gray-900 dark:text-white">
+      Casos de uso
+    </h2>
+  </div>
+  <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+    Flujos documentados a partir de lo publicado. Cada caso incluye actor, objetivo, resultado y fuente.
+  </p>
+  <div class="space-y-4">
+    {catalog.cases.map((uc) => (
+      <article class="border border-gray-200 dark:border-gray-800 rounded-2xl p-5 bg-gray-50 dark:bg-gray-900">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200">
+            {uc.id}
+          </span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">
+            {uc.actor}
+          </span>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{uc.goal}</h3>
+        <dl class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+          <div>
+            <dt class="font-semibold text-gray-900 dark:text-white">Flujo</dt>
+            <dd class="mt-0.5 leading-relaxed">{uc.flow}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-gray-900 dark:text-white">Resultado</dt>
+            <dd class="mt-0.5 leading-relaxed">{uc.outcome}</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-gray-900 dark:text-white">Fuente</dt>
+            <dd class="mt-0.5">
+              <a
+                href={uc.source}
+                target="_blank"
+                rel="noopener"
+                class="text-blue-600 hover:underline dark:text-blue-400"
+              >
+                {uc.sourceLabel}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>
