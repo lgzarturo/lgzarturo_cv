@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import UseCaseCatalog from '../../components/UseCaseCatalog.astro';
+import { blogUseCases } from '../../data/use-cases';
+---
+<BaseLayout
+    title="Blog técnico arthurolg.com | Arturo L. Gómez"
+    description="Caso de estudio del blog técnico: distribución de conocimiento sobre Java, Spring Boot, arquitectura e IA aplicada, con flujo editorial en Markdown."
+    canonical="https://lgzarturo.com/casos-de-estudio/blog/"
+    keywords="blog, Java, Spring Boot, arquitectura, Arturo L. Gómez, arthurolg"
+    ogType="article"
+>
+    <script slot="head" type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://lgzarturo.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Casos de estudio", "item": "https://lgzarturo.com/casos-de-estudio/" },
+                    { "@type": "ListItem", "position": 3, "name": "Blog técnico", "item": "https://lgzarturo.com/casos-de-estudio/blog/" }
+                ]
+            },
+            {
+                "@type": "TechArticle",
+                "headline": "Blog técnico: posicionamiento y distribución de conocimiento",
+                "description": "Cómo el blog arthurolg.com sostiene el posicionamiento técnico de Arturo L. Gómez con artículos sobre backend, arquitectura e IA.",
+                "datePublished": "2026-12-09",
+                "dateModified": "2026-12-09",
+                "inLanguage": "es",
+                "author": { "@id": "https://lgzarturo.com/#person" },
+                "publisher": { "@id": "https://lgzarturo.com/#person" },
+                "mainEntityOfPage": "https://lgzarturo.com/casos-de-estudio/blog/",
+                "about": ["Blog", "Java", "Spring Boot", "Arquitectura", "IA"],
+                "keywords": "blog, Java, Spring Boot, arquitectura, arthurolg"
+            }
+        ]
+    }
+    </script>
+    <Header title="Arturo L. Gómez" />
+    <main id="main" class="max-w-4xl mx-auto px-6 py-24">
+        <nav class="mb-8 text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2" aria-label="Miga de pan">
+            <a href="/" class="inline-block py-1 hover:text-blue-600 transition-colors">Inicio</a>
+            <span>/</span>
+            <a href="/casos-de-estudio/" class="inline-block py-1 hover:text-blue-600 transition-colors">Casos de estudio</a>
+            <span>/</span>
+            <span class="text-gray-800 font-medium dark:text-gray-100">Blog técnico</span>
+        </nav>
+
+        <div class="mb-12">
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium dark:bg-yellow-900/40 dark:text-yellow-300">Producción</span>
+                <span class="px-3 py-1 bg-astro-100 text-astro-800 rounded-full text-sm font-medium">Astro · Markdown</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">
+                Blog técnico — Java, Spring Boot y arquitectura
+            </h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+                Canal público donde publico tutoriales, reflexiones de ingeniería e ideas sobre IA aplicada, en español.
+            </p>
+        </div>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-red-900/40">
+                    <span class="text-red-700 font-bold text-sm dark:text-red-400">01</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">El reto</h2>
+            </div>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                Un portafolio sin voz editorial se reduce a lista de tecnologías. El reto es publicar con ritmo, profundidad y puente
+                hacia productos formativos (curso Spring Boot) sin diluir el posicionamiento de Technical Leader / Software Architect.
+            </p>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-blue-900/40">
+                    <span class="text-blue-800 font-bold text-sm dark:text-blue-300">02</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">La solución</h2>
+            </div>
+            <ul class="space-y-3 text-gray-700 dark:text-gray-300 mb-6">
+                {[
+                    'Sitio en Astro con contenido Markdown versionado.',
+                    'Temas: backend Java/Spring, arquitectura, productividad e IA en ingeniería.',
+                    'CTA hacia el curso gamificado y contacto directo.',
+                    'Repo de posts separado para el flujo editorial.',
+                ].map((item) => (
+                    <li class="flex gap-3">
+                        <span class="text-blue-600 font-bold dark:text-blue-400">→</span>
+                        <span>{item}</span>
+                    </li>
+                ))}
+            </ul>
+            <a href="https://www.arthurolg.com/" target="_blank" rel="noopener" class="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">Visitar arthurolg.com →</a>
+        </section>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0 dark:bg-green-900/40">
+                    <span class="text-green-800 font-bold text-sm dark:text-green-400">03</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Rol e impacto</h2>
+            </div>
+            <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                Rol: autor y productor de contenido. El blog alimenta el home de lgzarturo.com (RSS en build) y da contexto a los casos de estudio.
+                No invento métricas de audiencia: el valor medible aquí es la consistencia temática y la trazabilidad del contenido.
+            </p>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Stack</h2>
+            <div class="flex flex-wrap gap-3">
+                {['Astro', 'Markdown', 'WebP', 'GitHub'].map((t) => (
+                    <span class="px-4 py-2 bg-gray-100 text-gray-800 rounded-full text-sm font-medium dark:bg-gray-800 dark:text-gray-200">{t}</span>
+                ))}
+            </div>
+        </section>
+
+        <UseCaseCatalog catalog={blogUseCases} sectionNumber="04" />
+
+        <section class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">
+            <div class="grid gap-4">
+                <a href="/casos-de-estudio/springboot-kotlin/" class="group block bg-gray-50 hover:bg-gray-100 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 transition-colors dark:bg-gray-900 dark:hover:bg-gray-800">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400">Spring Boot + Kotlin</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">El curso que el blog promociona y documenta.</p>
+                        </div>
+                        <span class="text-blue-600 text-2xl dark:text-blue-400">→</span>
+                    </div>
+                </a>
+            </div>
+            <div class="mt-6">
+                <a href="/casos-de-estudio/" class="text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400">← Hub de casos</a>
+            </div>
+        </section>
+    </main>
+    <Footer showQuote />
+</BaseLayout>
