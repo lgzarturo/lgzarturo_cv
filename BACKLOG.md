@@ -102,6 +102,57 @@ Entregados e archivados: BC-001, BC-002, BC-003, BC-004, BC-005, BC-008, BC-010,
 
 ---
 
+### BC-019 | Captura de newsletter en el sitio personal
+
+- Priority: P1
+- Status: READY
+- Type: feature
+- Depends on: BC-020
+- Description: Bloque de captura de suscripción en la home de lgzarturo.com que deriva al backend propio, más una página /newsletter/ con la misma función. Misma lista que el blog (arthurolg.com) con source lgzarturo.com.
+- Scope: NewsletterSignup.astro, api/newsletter-subscribe.ts, index.astro (tras articulos), newsletter.astro, Footer, .env.sample, .gitignore.
+- Out of scope: Archivo de números anteriores, envío de campañas, comentarios, Mailmind.
+- Acceptance:
+- [ ] NewsletterSignup acepta source (default lgzarturo.com) y tone (dark|light).
+- [ ] Formulario con email required, consentimiento obligatorio, honeypot website y aria-live.
+- [ ] POST /api/newsletter-subscribe con email, locale es, source; estados idle/submitting/success/error.
+- [ ] API proxy usa NEWSLETTER_API_* del entorno, fuerza source, responde 202, no expone la clave.
+- [ ] Bloque en home tras articulos; página /newsletter/; Footer enlaza Newsletter.
+- [ ] .env.sample y .gitignore correctos; npm run build en verde sin secretos en el bundle.
+
+---
+
+### BC-020 | Página de privacidad y consentimiento (requisito previo)
+
+- Priority: P1
+- Status: READY
+- Type: chore
+- Depends on: none
+- Description: Publicar política de privacidad y consentimiento antes de captar emails.
+- Scope: src/pages/privacidad.astro, enlace en Footer, entrada en sitemap con lastmod.
+- Out of scope: Cookies banner, términos comerciales.
+- Acceptance:
+- [ ] /privacidad/ describe responsable, datos, finalidad, base legal, baja, retención, encargados, derechos y ausencia de comentarios en este sitio.
+- [ ] Página indexable con canonical bajo SITE_URL; Footer enlaza Privacidad.
+- [ ] Sitemap incluye la página; npm run build en verde.
+
+---
+
+### BC-021 | Métricas de conversión del newsletter
+
+- Priority: P3
+- Status: READY
+- Type: feature
+- Depends on: BC-019
+- Description: Medir el embudo captura en el navegador con eventos estables sin PII vía dataLayer/GTM.
+- Scope: Eventos newsletter_form_shown y newsletter_submit (source + location) en NewsletterSignup.
+- Out of scope: Endpoints backend de stats/confirm/unsubscribe (viven en api.appsutiles.dev).
+- Acceptance:
+- [ ] newsletter_form_shown se dispara al mostrar el bloque.
+- [ ] newsletter_submit envía solo source y location, nunca el email.
+- [ ] npm run build en verde.
+
+---
+
 ## Archive
 
 ### BC-018 | Redirect 301 www → apex y trailing slash

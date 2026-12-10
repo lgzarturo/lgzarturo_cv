@@ -11,6 +11,7 @@ import SectionColumn from "../components/SectionColumn.astro";
 import SectionRow from "../components/SectionRow.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import Footer from "../components/Footer.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
 
 // Fetch artículos recientes del blog
 interface BlogPost {
@@ -1765,9 +1766,31 @@ try {
     }
 
     <SectionTitle
+      id="newsletter"
+      title="Newsletter técnico"
+      accent="bg-gray-50 dark:bg-gray-900/40"
+    >
+      <p class="max-w-2xl text-lg md:text-xl text-gray-600 dark:text-gray-300">
+        Si las notas del blog te sirven, el digest llega al correo cuando hay
+        material nuevo.
+      </p>
+      <div class="mt-2" slot="content">
+        <NewsletterSignup source="lgzarturo.com" tone="light" location="home" />
+        <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+          <a
+            href="/newsletter/"
+            class="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+          >
+            Más sobre el newsletter
+          </a>
+        </p>
+      </div>
+    </SectionTitle>
+
+    <SectionTitle
       id="servicios"
       title="Colaboraciones y servicios"
-      accent="bg-gray-50 dark:bg-gray-900/40"
+      accent="bg-white dark:bg-gray-950"
     >
       <p class="max-w-2xl text-lg md:text-xl text-gray-600 dark:text-gray-300">
         No busco empleo: busco buenas conversaciones. Estas son las formas en
