@@ -9,6 +9,7 @@ const links = [
   { href: "/#experience", label: "Experiencia" },
   { href: "/recursos/", label: "Recursos" },
   { href: "/casos-de-estudio/", label: "Casos" },
+  { href: "https://www.arthurolg.com/", label: "Blog" },
 ];
 ---
 <!-- Header -->
@@ -21,7 +22,7 @@ const links = [
                 </span>
                 <span class="text-lg font-bold text-gray-900 dark:text-white">{title}</span>
             </a>
-            <ul class="items-center hidden gap-7 md:flex">
+            <ul class="items-center hidden gap-4 md:flex lg:gap-7">
                 {links.map((link) => (
                     <li>
                         <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} class="text-sm font-medium text-gray-600 transition-colors duration-200 hover:text-blue-600 aria-[current=page]:text-blue-600 aria-[current=page]:font-semibold dark:text-gray-300 dark:hover:text-blue-400 dark:aria-[current=page]:text-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">
