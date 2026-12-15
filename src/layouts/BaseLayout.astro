@@ -130,5 +130,40 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://lgzarturo.com").href;
             }
         });
     </script>
+    {GTM_ID && (
+      <script is:inline>
+        (function () {
+          function track(event, fields) {
+            window.dataLayer.push(Object.assign({ event: event }, fields));
+          }
+
+          var path = window.location.pathname;
+          var pageCase = path.match(/^\/casos-de-estudio\/([a-z0-9-]+)\/?$/);
+          if (pageCase) track("case_study_view", { case_id: pageCase[1] });
+
+          document.addEventListener("click", function (event) {
+            if (!(event.target instanceof Element)) return;
+            var link = event.target.closest("a[href]");
+            if (!(link instanceof HTMLAnchorElement)) return;
+
+            var dest = new URL(link.href);
+            if (dest.protocol === "mailto:" ||
+                (dest.protocol === "https:" && dest.hostname === "www.linkedin.com" && /^\/in\//.test(dest.pathname))) {
+              track("professional_contact_click", {
+                contact_channel: dest.protocol === "mailto:" ? "email" : "linkedin"
+              });
+              return;
+            }
+            if (dest.origin === location.origin && dest.hash === "#contact") {
+              track("contact_section_click", { page_path: path });
+              return;
+            }
+            if (dest.origin === location.origin && /^\/casos-de-estudio(?:\/|$)/.test(dest.pathname)) {
+              track("case_study_click", { destination_path: dest.pathname, page_path: path });
+            }
+          });
+        })();
+      </script>
+    )}
 </body>
 </html>
