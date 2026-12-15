@@ -218,32 +218,28 @@ try {
 
         <!-- Descripción -->
         <p class="max-w-2xl text-lg leading-relaxed text-gray-200">
-          Technical Leader y Product Engineer con 15+ años liderando arquitectura
-          de software escalable para hospitality y travel tech. Especializado en
-          system design, microservicios y cloud-native (AWS) con Spring Boot,
-          Kotlin y Python.
+          Lidero y construyo software para hotelería. En mi laboratorio pruebo
+          herramientas de producto e ingeniería con IA y documento cómo verifico
+          que funcionan.
         </p>
         <p class="max-w-2xl text-lg leading-relaxed text-gray-200">
-          Track record medible: migración de 70K+ usuarios sin downtime, -40% en
-          costos operativos. Creador de CodeConductor, framework open source de
-          ingeniería asistida por IA.
+          En los casos explico las decisiones de arquitectura que llevé a producción.
+          En el blog comparto lo que aprendo al construir y verificar cambios.
         </p>
 
         <!-- Botones -->
         <div class="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
           <a
-            href="#projects"
+            href="/casos-de-estudio/"
             class="px-6 py-3 text-base font-semibold text-white transition-colors duration-200 bg-blue-600 shadow-md rounded-xl hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600"
           >
-            Ver proyectos
+            Ver casos de estudio
           </a>
           <a
-            href="https://github.com/lgzarturo/tech-notes"
-            target="_blank"
-            rel="noopener"
+            href="https://www.arthurolg.com/"
             class="px-2 py-3 text-base font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
           >
-            Notas técnicas →
+            Leer el blog
           </a>
           <a
             href="/Arturo_L_Gomez_CV.pdf"
@@ -570,64 +566,6 @@ try {
       </p>
       <!-- Más experiencias -->
       <div slot="content">
-        <!-- Tarjeta destacada: Curso Spring Boot (BC-011) -->
-        <a
-          href="/springboot-course/"
-          class="relative block mb-14 overflow-hidden text-left text-white transition-transform duration-300 shadow-lg group rounded-2xl bg-blue-700 dark:bg-blue-800"
-        >
-          <span
-            class="absolute inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full top-4 right-4 bg-white/15 backdrop-blur-sm"
-          >
-            <span class="w-2 h-2 rounded-full bg-green-300 animate-pulse-slow"
-            ></span>
-            Actualizado cada semana
-          </span>
-          <div class="flex flex-col gap-6 p-8 md:flex-row md:items-center">
-            <div
-              class="flex items-center justify-center flex-shrink-0 w-16 h-16 text-white bg-white/15 rounded-2xl"
-              aria-hidden="true"
-            >
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-            </div>
-            <div class="flex-1">
-              <div
-                class="mb-1 text-xs font-semibold tracking-wide uppercase text-blue-100"
-              >
-                Curso gamificado · destacado
-              </div>
-              <h3 class="mb-2 text-2xl font-bold">
-                Spring Boot + Kotlin con TDD y arquitectura
-              </h3>
-              <p class="max-w-2xl text-blue-100">
-                Aprende backend con una narrativa gamificada inspirada en
-                Pokémon: arquitectura MVC, TDD con Testcontainers y retos reales
-                de hotelería y ecommerce.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span
-                  class="px-3 py-1 text-xs font-medium rounded-full bg-white/15"
-                  >Spring Boot</span
-                >
-                <span
-                  class="px-3 py-1 text-xs font-medium rounded-full bg-white/15"
-                  >Kotlin</span
-                >
-                <span
-                  class="px-3 py-1 text-xs font-medium rounded-full bg-white/15"
-                  >TDD</span
-                >
-              </div>
-            </div>
-            <span
-              class="self-start flex-shrink-0 text-2xl transition-transform md:self-center group-hover:translate-x-1"
-              aria-hidden="true">→</span
-            >
-          </div>
-        </a>
-        <p class="mb-10 -mt-8 text-sm text-gray-500 dark:text-gray-400">
-          <a href="/casos-de-estudio/springboot-kotlin/" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Ver caso de estudio del curso →</a>
-        </p>
-
         <!-- ── Bloque 1: Casos con impacto de negocio ── -->
         <div class="mb-6 text-left">
           <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
@@ -746,6 +684,52 @@ try {
             </div>
           </div>
         </div>
+
+        <!-- Tarjeta destacada: Curso Spring Boot (BC-011) -->
+        <a
+          href="/casos-de-estudio/springboot-kotlin/"
+          class="relative block mb-14 overflow-hidden text-left text-white transition-transform duration-300 shadow-lg group rounded-2xl bg-blue-700 dark:bg-blue-800"
+        >
+          <div
+              class="flex items-center justify-center flex-shrink-0 w-16 h-16 text-white bg-white/15 rounded-2xl"
+              aria-hidden="true"
+            >
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            </div>
+            <div class="flex-1">
+              <div
+                class="mb-1 text-xs font-semibold tracking-wide uppercase text-blue-100"
+              >
+                Proyecto educativo del laboratorio
+              </div>
+              <h3 class="mb-2 text-2xl font-bold">
+                Cómo construí el curso de Spring Boot y Kotlin
+              </h3>
+              <p class="max-w-2xl text-blue-100">
+                Así diseñé un curso práctico de backend con Spring Boot y Kotlin
+                alrededor de un sistema hotelero y pruebas con Testcontainers.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span
+                  class="px-3 py-1 text-xs font-medium rounded-full bg-white/15"
+                  >Spring Boot</span
+                >
+                <span
+                  class="px-3 py-1 text-xs font-medium rounded-full bg-white/15"
+                  >Kotlin</span
+                >
+                <span
+                  class="px-3 py-1 text-xs font-medium rounded-full bg-white/15"
+                  >TDD</span
+                >
+              </div>
+            </div>
+            <span
+              class="self-start flex-shrink-0 text-2xl transition-transform md:self-center group-hover:translate-x-1"
+              aria-hidden="true">→</span
+            >
+          </div>
+        </a>
 
         <!-- ── Bloque 2: Experimentos y otros proyectos ── -->
         <div class="mb-6 text-left">
