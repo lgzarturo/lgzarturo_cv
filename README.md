@@ -25,7 +25,7 @@ Selección de proyectos que documentan decisiones de diseño, patrones aplicados
 |----------|-------------|------------|
 | [MailMind](https://mailmindworks.com/) | Plataforma de gestión y automatización de correos electrónicos con IA | FastAPI, PostgreSQL, HTMX, AlpineJS |
 | [CompraEnLineaYa](https://compraenlineaya.com/) | Sistema de POS en línea con módulo de e-commerce, inventario y reportes | Django, PostgreSQL, JavaScript |
-| [Pokedev](https://springboot-challenge.lgzarturo.com/) | Sistema de tarjetas Anki gamificado para aprender Spring Boot y Kotlin | TailwindCSS, JavaScript |
+| [Pokedev](https://springboot-challenge.appsutiles.dev/) | Sistema de tarjetas Anki gamificado para aprender Spring Boot y Kotlin | TailwindCSS, JavaScript |
 | [Motor de Tarifas](https://lgzarturo.com/) | Sistema de carga masiva que redujo tiempos operativos en 40% | Java, Spring Boot, PostgreSQL |
 | [Programa de Lealtad](https://lgzarturo.com/) | Migración a microservicios con +25% en suscriptores | Java, Spring Boot, Microservicios |
 | [ATS StarTalent.mx](https://lgzarturo.com/) | Sistema de reclutamiento escalado a SaaS con +60% clientes | Grails, Spring, Next.js |

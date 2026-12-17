@@ -10,7 +10,7 @@ export const pokedevUseCases: UseCaseCatalog = {
       goal: 'Completar el reto diario de 10 preguntas',
       flow: 'Responde preguntas de Spring Boot/Kotlin → gana XP → al completar el cupo diario, vuelve mañana.',
       outcome: 'Práctica espaciada con límite diario.',
-      source: 'https://springboot-challenge.lgzarturo.com/',
+      source: 'https://springboot-challenge.appsutiles.dev/',
       sourceLabel: 'PokéDev — Reto diario',
     },
     {
@@ -19,7 +19,7 @@ export const pokedevUseCases: UseCaseCatalog = {
       goal: 'Repasar conceptos con flashcards tipo Anki',
       flow: 'Abre modo repaso → ve pregunta → revela respuesta y explicación → consulta docs recomendada → siguiente tarjeta.',
       outcome: 'Refuerzo de memoria con feedback inmediato.',
-      source: 'https://springboot-challenge.lgzarturo.com/',
+      source: 'https://springboot-challenge.appsutiles.dev/',
       sourceLabel: 'PokéDev — Modo repaso',
     },
     {
@@ -28,7 +28,7 @@ export const pokedevUseCases: UseCaseCatalog = {
       goal: 'Consultar el dashboard de entrenamiento',
       flow: 'Revisa puntos acumulados, hábitos, calendario de práctica, precisión y sesiones completadas.',
       outcome: 'Visibilidad del progreso de aprendizaje.',
-      source: 'https://springboot-challenge.lgzarturo.com/',
+      source: 'https://springboot-challenge.appsutiles.dev/',
       sourceLabel: 'PokéDev — Dashboard',
     },
     {
@@ -37,7 +37,7 @@ export const pokedevUseCases: UseCaseCatalog = {
       goal: 'Desbloquear medallas por umbrales de puntos',
       flow: 'Acumula puntos → desbloquea medallas (Pikachu Dev, Bulbasaur Backend, …) al cruzar umbrales.',
       outcome: 'Gamificación del hábito de práctica.',
-      source: 'https://springboot-challenge.lgzarturo.com/',
+      source: 'https://springboot-challenge.appsutiles.dev/',
       sourceLabel: 'PokéDev — Medallas',
     },
     {
@@ -46,7 +46,7 @@ export const pokedevUseCases: UseCaseCatalog = {
       goal: 'Compartir progreso',
       flow: 'Usa la acción de compartir progreso desde la sección de medallas.',
       outcome: 'Señal social del avance en el entrenamiento.',
-      source: 'https://springboot-challenge.lgzarturo.com/',
+      source: 'https://springboot-challenge.appsutiles.dev/',
       sourceLabel: 'PokéDev — Compartir progreso',
     },
     {
