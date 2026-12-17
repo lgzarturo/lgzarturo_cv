@@ -1,0 +1,134 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import NewsletterSignup from "../components/NewsletterSignup.astro";
+
+interface BlogPost {
+  title: string;
+  link: string;
+  description: string;
+}
+
+let samplePost: BlogPost | null = null;
+try {
+  const rssRes = await fetch("https://www.arthurolg.com/rss.xml");
+  if (rssRes.ok) {
+    const xml = await rssRes.text();
+    const item = xml.match(/<item>([\s\S]*?)<\/item>/)?.[1];
+    if (item) {
+      const title =
+        item
+          .match(/<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/)?.[1]
+          ?.trim() ?? "";
+      const link = item.match(/<link>(.*?)<\/link>/)?.[1]?.trim() ?? "";
+      const desc =
+        item.match(
+          /<description>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/description>/,
+        )?.[1] ?? "";
+      if (title && link) {
+        samplePost = {
+          title,
+          link,
+          description: desc.replace(/<[^>]+>/g, "").slice(0, 180) + "…",
+        };
+      }
+    }
+  }
+} catch {
+  /* sin ejemplo disponible */
+}
+---
+
+<BaseLayout
+  title="Newsletter — Arturo L. Gómez"
+  description="Suscríbete al digest técnico de Arturo L. Gómez: arquitectura, backend y decisiones de ingeniería. Misma lista que el blog arthurolg.com."
+  canonical="https://lgzarturo.com/newsletter/"
+  keywords="newsletter, digest técnico, arquitectura, Spring Boot, backend, Arturo L. Gómez"
+>
+  <Header title="Arturo L. Gómez" />
+  <main id="main" class="pt-20">
+    <section class="max-w-3xl px-6 py-16 mx-auto md:py-24">
+      <h1 class="mb-4 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">
+        Newsletter técnico
+      </h1>
+      <p class="mb-8 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
+        Un digest breve con lo que publico en
+        <a
+          href="https://www.arthurolg.com"
+          class="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+          target="_blank"
+          rel="noopener"
+        >
+          arthurolg.com
+        </a>:
+        arquitectura, backend, TDD e ingeniería asistida por IA. Sin pitch de
+        venta: solo notas útiles.
+      </p>
+
+      <dl class="grid gap-6 mb-12 sm:grid-cols-2">
+        <div class="p-5 border border-gray-200 rounded-2xl dark:border-gray-800">
+          <dt class="mb-1 text-sm font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
+            Frecuencia
+          </dt>
+          <dd class="text-gray-900 dark:text-white">
+            Aproximadamente semanal, cuando hay material nuevo.
+          </dd>
+        </div>
+        <div class="p-5 border border-gray-200 rounded-2xl dark:border-gray-800">
+          <dt class="mb-1 text-sm font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">
+            Confirmación
+          </dt>
+          <dd class="text-gray-900 dark:text-white">
+            El correo de alta llega desde arthurolg.com; hay que confirmar antes
+            de recibir el digest.
+          </dd>
+        </div>
+      </dl>
+
+      {
+        samplePost && (
+          <div class="mb-12">
+            <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+              Ejemplo de contenido reciente
+            </h2>
+            <p class="mb-4 text-gray-600 dark:text-gray-300">
+              Un número típico enlaza piezas como esta (publicada en el blog):
+            </p>
+            <a
+              href={samplePost.link}
+              target="_blank"
+              rel="noopener"
+              class="block p-6 transition-shadow bg-white border border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-800 rounded-2xl hover:shadow-md group"
+            >
+              <h3 class="mb-2 text-lg font-bold text-gray-900 transition-colors dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                {samplePost.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                {samplePost.description}
+              </p>
+            </a>
+          </div>
+        )
+      }
+
+      <div class="p-6 border border-gray-200 md:p-8 dark:border-gray-800 rounded-2xl bg-gray-50 dark:bg-gray-900/40">
+        <h2 class="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
+          Suscribirme
+        </h2>
+        <NewsletterSignup source="lgzarturo.com" tone="light" location="newsletter" />
+      </div>
+
+      <p class="mt-8 text-sm text-gray-500 dark:text-gray-400">
+        Más detalle del tratamiento en la
+        <a
+          href="/privacidad/"
+          class="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+        >
+          política de privacidad
+        </a>.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

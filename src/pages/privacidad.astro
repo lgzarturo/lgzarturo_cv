@@ -1,0 +1,144 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+  title="Privacidad — Arturo L. Gómez"
+  description="Política de privacidad de lgzarturo.com: tratamiento del email del newsletter, datos de navegación agregados, derechos y procedimiento de baja."
+  canonical="https://lgzarturo.com/privacidad/"
+  keywords="privacidad, protección de datos, newsletter, consentimiento, Arturo L. Gómez"
+>
+  <Header title="Arturo L. Gómez" />
+  <main id="main" class="pt-20">
+    <article class="max-w-3xl px-6 py-16 mx-auto md:py-24">
+      <h1 class="mb-4 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl dark:text-white">
+        Política de privacidad
+      </h1>
+      <p class="mb-10 text-sm text-gray-500 dark:text-gray-400">
+        Última actualización: 10 de diciembre de 2026 · Sitio: lgzarturo.com
+      </p>
+
+      <div class="space-y-8 text-base leading-relaxed text-gray-700 dark:text-gray-300">
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            1. Responsable del tratamiento
+          </h2>
+          <p>
+            Arturo L. Gómez (lgzarturo.com). Contacto:
+            <a
+              href="mailto:lgzarturo@gmail.com"
+              class="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+            >
+              lgzarturo@gmail.com
+            </a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            2. Datos tratados
+          </h2>
+          <ul class="pl-5 space-y-2 list-disc">
+            <li>
+              <strong class="font-semibold text-gray-900 dark:text-white">Email del suscriptor</strong>
+              cuando te das de alta en el newsletter.
+            </li>
+            <li>
+              <strong class="font-semibold text-gray-900 dark:text-white">Datos de navegación agregados</strong>
+              (métricas de uso sin identificar personas), vía herramientas de analítica
+              cuando están configuradas.
+            </li>
+          </ul>
+          <p class="mt-3">
+            En este sitio <strong class="font-semibold text-gray-900 dark:text-white">no se recogen comentarios</strong>.
+            Los comentarios, si existen, viven únicamente en el blog
+            <a
+              href="https://www.arthurolg.com"
+              class="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+              target="_blank"
+              rel="noopener"
+            >
+              arthurolg.com
+            </a>
+            y se rigen por la política de ese dominio.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            3. Finalidad
+          </h2>
+          <p>
+            Enviar el digest editorial de artículos técnicos (misma lista que el
+            blog). El atributo de origen del alta permite medir de qué canal
+            proviene la suscripción (por ejemplo, lgzarturo.com).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            4. Base legal
+          </h2>
+          <p>
+            Consentimiento: la casilla obligatoria del formulario de suscripción
+            y la confirmación del correo (doble opt-in) acreditan el alta.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            5. Baja y derechos
+          </h2>
+          <p>
+            Cada correo del digest incluye un enlace de baja. También puedes
+            ejercer acceso, rectificación, oposición, limitación u otras
+            solicitudes relacionadas con tus datos escribiendo a
+            <a
+              href="mailto:lgzarturo@gmail.com"
+              class="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+            >
+              lgzarturo@gmail.com
+            </a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            6. Plazo de retención
+          </h2>
+          <p>
+            Conservamos el email hasta que te des de baja, o durante un máximo
+            de 24 meses sin interacción (sin apertura ni clic), momento en el
+            que se deja de enviar el digest y se revisa el registro.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            7. Encargados y procesadores
+          </h2>
+          <ul class="pl-5 space-y-2 list-disc">
+            <li><strong class="font-semibold text-gray-900 dark:text-white">AWS SES</strong> — envío del correo de confirmación y del digest.</li>
+            <li><strong class="font-semibold text-gray-900 dark:text-white">Neon / Postgres</strong> — almacenamiento del registro de suscripción.</li>
+            <li><strong class="font-semibold text-gray-900 dark:text-white">Upstash</strong> — rate limiting sin almacenar PII del suscriptor.</li>
+            <li><strong class="font-semibold text-gray-900 dark:text-white">Vercel</strong> — hosting del sitio y de la función de captura.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-xl font-semibold text-gray-900 dark:text-white">
+            8. Transferencias y seguridad
+          </h2>
+          <p>
+            La clave de la API de suscripción vive solo en el entorno del
+            servidor; el navegador nunca la recibe. El alta pasa por una función
+            serverless en este dominio que reenvía al backend propio.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

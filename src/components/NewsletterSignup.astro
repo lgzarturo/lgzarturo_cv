@@ -1,0 +1,233 @@
+---
+interface Props {
+  source?: string;
+  tone?: "dark" | "light";
+  location?: string;
+}
+
+const {
+  source = "lgzarturo.com",
+  tone = "light",
+  location = "home",
+} = Astro.props;
+
+const isDark = tone === "dark";
+const formId = `newsletter-form-${location}`;
+---
+
+<div
+  class:list={[
+    "newsletter-signup w-full max-w-xl",
+    isDark ? "text-white" : "text-gray-900 dark:text-white",
+  ]}
+  data-newsletter-root
+  data-source={source}
+  data-location={location}
+>
+  <p
+    class:list={[
+      "mb-4 text-base leading-relaxed md:text-lg",
+      isDark ? "text-white/90" : "text-gray-600 dark:text-gray-300",
+    ]}
+  >
+    Digest de artículos técnicos desde
+    <a
+      href="https://www.arthurolg.com"
+      class:list={[
+        "font-medium underline underline-offset-2",
+        isDark
+          ? "text-white hover:text-blue-200"
+          : "text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300",
+      ]}
+      target="_blank"
+      rel="noopener"
+    >
+      arthurolg.com
+    </a>
+    (aprox. semanal). El correo de confirmación llega desde ese dominio. Baja en
+    cada envío.
+  </p>
+
+  <form id={formId} class="relative space-y-4" novalidate data-newsletter-form>
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+      <label class="sr-only" for={`${formId}-email`}>Correo electrónico</label>
+      <input
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="tu@email.com"
+        class:list={[
+          "w-full flex-1 rounded-xl border px-4 py-3 text-base outline-none transition focus-visible:ring-2 focus-visible:ring-blue-600",
+          isDark
+            ? "border-white/20 bg-white/10 text-white placeholder:text-white/50"
+            : "border-gray-300 bg-white text-gray-900 placeholder:text-gray-400 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:placeholder:text-gray-500",
+        ]}
+      />
+      <button
+        type="submit"
+        data-newsletter-submit
+        class:list={[
+          "inline-flex shrink-0 items-center justify-center rounded-xl px-6 py-3 text-base font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
+          isDark
+            ? "bg-white text-blue-700 hover:bg-gray-100 focus-visible:ring-white"
+            : "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-600 dark:focus-visible:ring-offset-gray-950",
+        ]}
+      >
+        Suscribirme
+      </button>
+    </div>
+
+    <!-- Honeypot: leave empty -->
+    <div class="absolute -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0" aria-hidden="true">
+      <label for={`${formId}-website`}>Sitio web</label>
+      <input
+        id={`${formId}-website`}
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <label
+      class:list={[
+        "flex items-start gap-3 text-sm leading-snug",
+        isDark ? "text-white/85" : "text-gray-600 dark:text-gray-300",
+      ]}
+    >
+      <input
+        type="checkbox"
+        name="consent"
+        required
+        class="mt-1 h-4 w-4 shrink-0 rounded border-gray-300 text-blue-600 focus:ring-blue-600"
+      />
+      <span>
+        Acepto recibir el digest y he leído la
+        <a
+          href="/privacidad/"
+          class:list={[
+            "font-medium underline underline-offset-2",
+            isDark
+              ? "text-white hover:text-blue-200"
+              : "text-blue-600 hover:text-blue-700 dark:text-blue-400",
+          ]}
+        >
+          política de privacidad
+        </a>
+        .
+      </span>
+    </label>
+
+    <p
+      class="min-h-[1.5rem] text-sm"
+      role="status"
+      aria-live="polite"
+      data-newsletter-status
+    >
+    </p>
+  </form>
+</div>
+
+<script>
+  declare global {
+    interface Window {
+      dataLayer?: Array<Record<string, unknown>>;
+    }
+  }
+
+  function track(eventName: string, payload: Record<string, string>) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...payload });
+  }
+
+  function initNewsletter(root: Element) {
+    if (!(root instanceof HTMLElement) || root.dataset.bound === "1") return;
+    root.dataset.bound = "1";
+
+    const form = root.querySelector("[data-newsletter-form]");
+    const status = root.querySelector("[data-newsletter-status]");
+    const submit = root.querySelector("[data-newsletter-submit]");
+    if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement)) {
+      return;
+    }
+
+    const source = root.dataset.source || "lgzarturo.com";
+    const locationName = root.dataset.location || "unknown";
+
+    track("newsletter_form_shown", { source, location: locationName });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.textContent = "";
+      status.className = "min-h-[1.5rem] text-sm";
+
+      const formData = new FormData(form);
+      const email = String(formData.get("email") || "").trim();
+      const website = String(formData.get("website") || "");
+      const consent = formData.get("consent");
+
+      if (!email || !consent) {
+        status.textContent = "Completa el correo y acepta la política de privacidad.";
+        status.classList.add("text-red-600", "dark:text-red-400");
+        return;
+      }
+
+      if (submit instanceof HTMLButtonElement) {
+        submit.disabled = true;
+        submit.textContent = "Enviando…";
+      }
+
+      track("newsletter_submit", { source, location: locationName });
+
+      try {
+        const response = await fetch("/api/newsletter-subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email,
+            locale: "es",
+            source,
+            website,
+          }),
+        });
+
+        if (response.ok || response.status === 202) {
+          status.textContent = "Revisa tu correo para confirmar";
+          status.classList.add(
+            "text-green-700",
+            "dark:text-green-400",
+            "font-medium",
+          );
+          form.reset();
+        } else {
+          status.textContent =
+            "No se pudo completar la suscripción. Inténtalo de nuevo.";
+          status.classList.add("text-red-600", "dark:text-red-400");
+        }
+      } catch {
+        status.textContent =
+          "Error de red. Comprueba tu conexión e inténtalo de nuevo.";
+        status.classList.add("text-red-600", "dark:text-red-400");
+      } finally {
+        if (submit instanceof HTMLButtonElement) {
+          submit.disabled = false;
+          submit.textContent = "Suscribirme";
+        }
+      }
+    });
+  }
+
+  function boot() {
+    document
+      .querySelectorAll("[data-newsletter-root]")
+      .forEach((root) => initNewsletter(root));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+</script>
